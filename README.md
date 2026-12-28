@@ -1,5 +1,7 @@
 # cs2-demoparser
 
+[![Maven Central](https://img.shields.io/maven-central/v/dev.lordfetznschaedl/cs2-demoparser)](https://central.sonatype.com/artifact/dev.lordfetznschaedl/cs2-demoparser)
+
 A Java 25 library that parses Counter-Strike 2 demo files (`.dem`) into a single `Match` object:
 demo metadata, players, the final result, every round, the scoreboard and a chronological timeline
 of what happened when.
@@ -16,7 +18,8 @@ of what happened when.
 
 ## Installation
 
-Requires Java 25 (LTS) or newer. Maven:
+Requires Java 25 (LTS) or newer. The library is published on
+[Maven Central](https://central.sonatype.com/artifact/dev.lordfetznschaedl/cs2-demoparser). Maven:
 
 ```xml
 <dependency>
