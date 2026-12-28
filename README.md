@@ -1,6 +1,6 @@
 # cs2-demoparser
 
-A Java 27 library that parses Counter-Strike 2 demo files (`.dem`) into a single `Match` object:
+A Java 25 library that parses Counter-Strike 2 demo files (`.dem`) into a single `Match` object:
 demo metadata, players, the final result, every round, the scoreboard and a chronological timeline
 of what happened when.
 
@@ -13,6 +13,22 @@ of what happened when.
 > **This demo parser has been fully created by AI.** The code, tests and documentation were written by
 > an AI model (Claude). They were checked against a small set of test demos, but have not been
 > reviewed line by line by a human. Validate the results for your use case before relying on them.
+
+## Installation
+
+Requires Java 25 (LTS) or newer. Maven:
+
+```xml
+<dependency>
+    <groupId>dev.lordfetznschaedl</groupId>
+    <artifactId>cs2-demoparser</artifactId>
+    <version>1.0.0</version>
+</dependency>
+```
+
+Gradle: `implementation("dev.lordfetznschaedl:cs2-demoparser:1.0.0")`
+
+Use the latest version from the [releases](https://github.com/LordFetznschaedlDev/cs2-demoparser/releases).
 
 ## Usage
 
@@ -340,7 +356,7 @@ src/main/java/dev/lordfetznschaedl
 mvn test
 ```
 
-Requires JDK 27. The unit tests run everywhere. The integration tests in `DemoParserTest` parse the
+Requires JDK 25 or newer. The unit tests run everywhere. The integration tests in `DemoParserTest` parse the
 demos in `src/test/resources/demos/` and check the result for consistency (e.g. that the kills in
 the timeline reproduce the game's own scoreboard). The demos are about 230 MB each and therefore not
 under version control (`*.dem` is git-ignored). Besides general consistency checks, the tests
@@ -348,6 +364,39 @@ assert the known results of those three specific matches, so other demos need ad
 expectations. Tests that need demos are annotated with `@LocalOnly`:
 they are skipped on CI servers (`CI`, `JENKINS_URL` or `TF_BUILD` set), when the files are
 missing, or with `mvn test -DexcludedGroups=local`.
+
+## Releasing
+
+Releases are published to Maven Central by the GitHub Actions workflow `.github/workflows/release.yml`
+when a version tag is pushed:
+
+```
+git tag v1.0.0
+git push origin v1.0.0
+```
+
+The workflow takes the version from the tag (`v1.2.3` or a pre-release like `v1.2.3-rc.1`), sets it in
+the POM, builds and tests, signs the jar, sources and javadoc with GPG, uploads them to the
+[Central Publisher Portal](https://central.sonatype.com) and creates a GitHub release. The tag decides
+the published version; the version in the committed POM is not changed by the workflow. The workflow
+`build.yml` builds and tests every push.
+
+One-time setup:
+
+1. Sign in at [central.sonatype.com](https://central.sonatype.com) and verify the namespace of the
+   groupId `dev.lordfetznschaedl` (a DNS TXT record on the domain `lordfetznschaedl.dev`).
+2. Create a GPG key and publish the public key to a key server:
+   `gpg --gen-key`, then `gpg --keyserver keyserver.ubuntu.com --send-keys <key id>`.
+3. Generate a user token in the portal (Account → Generate User Token).
+4. Add the repository secrets (Settings → Secrets and variables → Actions):
+   `MAVEN_CENTRAL_USERNAME` and `MAVEN_CENTRAL_PASSWORD` (the token), `GPG_PRIVATE_KEY`
+   (`gpg --armor --export-secret-keys <key id>`) and `GPG_PASSPHRASE`.
+
+To check the release build locally without signing or uploading: `mvn -P release -Dgpg.skip verify`.
+
+## License
+
+[Apache License 2.0](LICENSE)
 
 ## Limitations
 

@@ -1,0 +1,23 @@
+# Builds and tests every push and pull request. The tests that need the (git-ignored) demo files are
+# tagged "local" and are disabled on CI automatically.
+name: Build
+
+on:
+  push:
+    branches: ['**']
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+          cache: maven
+
+      - name: Build and test
+        run: mvn -B -ntp -P release -Dgpg.skip verify

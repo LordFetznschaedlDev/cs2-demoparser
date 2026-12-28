@@ -1,6 +1,6 @@
 # AGENTS Guidelines for This Repository
 
-This is a JAVA 27 Library which parses demo files created after Counter-Strike 2 matches.  
+This is a JAVA 25 Library which parses demo files created after Counter-Strike 2 matches.  
 The library should be modular.  
 After parsing an entity is expected that contains all information/game events from the match on what happened when.  
 The match entity should also contain a scoreboard information.  
